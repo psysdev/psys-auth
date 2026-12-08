@@ -7,9 +7,7 @@ import jwt
 
 from app.core.config import settings
 
-public_key_path = Path(
-    "keys/public.pem"
-)
+import secrets
 
 password_hash = PasswordHash.recommended()
 
@@ -19,15 +17,11 @@ def hash_password(password:str) -> str:
 def verify_password(password:str,hashed:str)->bool:
     return password_hash.verify(password,hashed)
 
-def verify_access_token(token: str ) -> dict:
-    public_key = public_key_path.read_text(
-        encoding="utf-8"
-        )
+def generate_service_secret() -> str:
+    return secrets.token_urlsafe(32)
 
-    return jwt.decode(
-        token,
-        public_key,
-        algorithms=["RS256"],
-        issuer=settings.jwt_issuer,
-        options={"require": ["sub","iss","iat","exp"]}
-    )
+def hash_service_secret(secret: str) -> str:
+    return password_hash.hash(secret)
+
+def verify_service_secret(secret: str, hashed:str) -> bool:
+    return password_hash.verify(secret,hashed)

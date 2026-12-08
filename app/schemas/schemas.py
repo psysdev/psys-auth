@@ -19,3 +19,12 @@ class UserLogin(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+class ServiceRegister(BaseModel):
+    service_name: str = Field(min_length=3,max_length=100)
+
+class ServiceResponse(BaseModel):
+    service_id: str
+    service_name: str
+    client_id: str
+    client_secret: str

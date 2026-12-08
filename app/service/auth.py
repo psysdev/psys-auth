@@ -56,7 +56,7 @@ def login_user(payload: UserLogin, db : Session):
             headers={"WWW-Authenticate": "Bearer"}
         )
     
-    token = create_access_token(str(user.user_id))
+    token = create_access_token(str(user.user_id),audience="psys-users")
 
     return {
         "access_token": token,

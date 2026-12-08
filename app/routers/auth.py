@@ -1,15 +1,17 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status, HTTPException
 from app.schemas.schemas import UserRegister , UserResponse , UserLogin, TokenResponse
 from app.service.auth import register_user, login_user
 from sqlalchemy.orm import Session
 from app.db.database import get_db
 from sqlalchemy import select
 from app.db.models import User
-from app.dependencies.dependencies import get_current_user_id
+from app.dependencies.dependencies import get_current_user_id, require_consumer
 from typing import Annotated
+import uuid
 router = APIRouter(
     prefix="/auth",
-    tags=["Authentication"]
+    tags=["Authentication"],
+    dependencies=[Depends(require_consumer)]
 )
 
 @router.post(
