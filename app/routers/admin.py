@@ -55,15 +55,15 @@ def create_invitation(
         db.add(invitation)
         db.commit()
         db.refresh(invitation)
-    except Exception:
+    except HTTPException:
         db.rollback()
         raise
-    except HTTPException:
+    except Exception:
         db.rollback()
         raise
     return {
         "invitation_id":str(invitation.id),
-        "invitation_code":str(invitation_code),
-        "recipient_email":str(recipient_email),
+        "invitation_code":invitation_code,
+        "recipient_email":recipient_email,
         "expires_at":invitation.expires_at
     }
