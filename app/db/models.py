@@ -5,6 +5,61 @@ from sqlalchemy import Boolean, DateTime, String, Uuid, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.database import Base
+
+from sqlalchemy import ForeignKey
+
+from sqlalchemy import Text
+
+class InvitationCode(Base):
+    """
+    id : UUID
+    code_hash: str
+    expires_at: datetime
+    created_at: datetime
+    used_at: datetime | None
+    revoked_at: datetime | None
+    recipient_email: EmailStr | None
+    """
+    __tablename__ = "invitation_codes"
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        Uuid,
+        primary_key=True,
+        default=uuid.uuid4
+    )
+
+    code_hash: Mapped[str] = mapped_column(
+        Text,
+        unique=True,
+        nullable=False
+    )
+
+    expires_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False
+    )
+
+    used_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True
+    )
+
+    revoked_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+        nullable=False
+    )
+
+    recipient_email: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
+
 class User(Base):
     __tablename__ = "users"
 
@@ -42,6 +97,19 @@ class User(Base):
         server_default=func.now(),
         onupdate=func.now(),
         nullable=False
+    )
+
+    registration_source: Mapped[str] = mapped_column(
+        String(20),
+        server_default="legacy",
+        nullable=False
+    )
+
+    invitation_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid,
+        ForeignKey("invitation_codes.id"),
+        nullable=True,
+        unique=True
     )
 
 class Service(Base):

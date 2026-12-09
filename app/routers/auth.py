@@ -3,8 +3,8 @@ from app.schemas.schemas import UserRegister , UserResponse , UserLogin, TokenRe
 from app.service.auth import register_user, login_user
 from sqlalchemy.orm import Session
 from app.db.database import get_db
-from sqlalchemy import select
-from app.db.models import User
+from sqlalchemy import select , update, func
+from app.db.models import User, InvitationCode
 from app.dependencies.dependencies import get_current_user_id, require_consumer
 from typing import Annotated
 import uuid

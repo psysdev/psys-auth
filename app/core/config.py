@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     jwt_access_token_minutes: int = 25
     private_key_path:str = "keys/private.pem"
     public_key_path: str = "keys/public.pem"
-    admin_secret: str
+    admin_secret: SecretStr
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8"

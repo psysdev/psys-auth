@@ -1,9 +1,26 @@
 from pydantic import BaseModel, EmailStr, Field
 
+from datetime import datetime
+
+class InvitationCreate(BaseModel):
+    recipient_email: EmailStr | None
+    expires_in_days: int = Field(
+        default=7,
+        ge=1,
+        le=30
+    )
+
+class InvitationResponse(BaseModel):
+    invitation_id: str
+    invitation_code: str
+    recipient_email: EmailStr | None
+    expires_at: datetime
+
 class UserRegister(BaseModel):
     username: str = Field(min_length=3,max_length=50)
     email: EmailStr
     password: str = Field(min_length=8,max_length=128)
+    invitation_code: str = Field(min_length=32,max_length=128)
 
 class UserResponse(BaseModel):
     user_id: str
