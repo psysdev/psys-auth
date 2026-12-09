@@ -3,7 +3,7 @@ from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 
 class InvitationCreate(BaseModel):
-    recipient_email: EmailStr | None
+    recipient_email: EmailStr | None = None
     expires_in_days: int = Field(
         default=7,
         ge=1,
@@ -13,7 +13,7 @@ class InvitationCreate(BaseModel):
 class InvitationResponse(BaseModel):
     invitation_id: str
     invitation_code: str
-    recipient_email: EmailStr | None
+    recipient_email: EmailStr | None = None
     expires_at: datetime
 
 class UserRegister(BaseModel):
