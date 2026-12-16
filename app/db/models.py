@@ -8,7 +8,7 @@ from app.db.database import Base
 
 from sqlalchemy import ForeignKey
 
-from sqlalchemy import Text
+from sqlalchemy import Text , text
 
 class InvitationCode(Base):
     """
@@ -171,7 +171,7 @@ class User(Base):
     is_verified: Mapped[bool] = mapped_column(
         Boolean,
         default=False,
-        server_default=Text("false"),
+        server_default=text("false"),
         nullable=False
     )
 
