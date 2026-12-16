@@ -171,7 +171,7 @@ class User(Base):
     is_verified: Mapped[bool] = mapped_column(
         Boolean,
         default=False,
-        server_default=text("false"),
+        server_default=Text("false"),
         nullable=False
     )
 
