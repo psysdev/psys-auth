@@ -45,3 +45,22 @@ class ServiceResponse(BaseModel):
     service_name: str
     client_id: str
     client_secret: str
+
+class RegistrationResponse(BaseModel):
+    user_id: str
+    username: str
+    email: EmailStr
+    message: str
+
+class VerifyEmailRequest(BaseModel):
+    token: str = Field(min_length=32,max_length=128)
+
+class EmailAddressRequest(BaseModel):
+    email: EmailStr
+
+class PasswordResetRequest(BaseModel):
+    token: str = Field(min_length=32,max_length=128)
+    new_password: str = Field(min_length=8,max_length=128)
+
+class MessageResponse(BaseModel):
+    message: str
